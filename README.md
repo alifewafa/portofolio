@@ -12,6 +12,10 @@ npm run dev
 Open `http://localhost:4321/keystatic` for the CMS.
 The CMS uses Keystatic Cloud in local development and production.
 
+## Analytics
+
+Metricool tracking is loaded across site pages from `src/layouts/MainLayout.astro`.
+
 ## Publishing CMS changes
 
 Keystatic Cloud saves edits to the `update-project` branch. GitHub Actions
