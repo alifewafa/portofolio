@@ -10,6 +10,19 @@ import '../styles/global.css';
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <title>{title}</title>
+        <script is:inline>
+            function loadMetricoolScript(callback) {
+                const script = document.createElement('script');
+                script.type = 'text/javascript';
+                script.src = 'https://tracker.metricool.com/resources/be.js';
+                script.onload = callback;
+                document.head.appendChild(script);
+            }
+
+            loadMetricoolScript(function () {
+                beTracker.t({ hash: '142cd3e54414d4e54bc49ac8ddb65427' });
+            });
+        </script>
     </head>
     <body class="bg-retro-cream text-retro-dark font-display antialiased overflow-x-hidden">
         
