@@ -24,9 +24,9 @@ const project = entry.data;
   <div class="bg-[#f2f0e9] text-[#1a1a1a] min-h-screen font-sans selection:bg-[#b03333] selection:text-white">
 
     <nav class="max-w-7xl mx-auto px-6 pt-12 flex justify-between items-center relative z-20">
-      <a href="/" class="group flex items-center gap-3 text-[#b03333] font-black italic uppercase text-[11px] tracking-[0.4em] hover:opacity-70 transition-all">
+      <a href="/projects" class="group flex items-center gap-3 text-[#b03333] font-black italic uppercase text-[11px] tracking-[0.4em] hover:opacity-70 transition-all">
         <span class="text-xl group-hover:-translate-x-2 transition-transform duration-300">«</span>
-        BACK_TO_ARCHIVE
+        BACK_TO_PROJECTS
       </a>
       <div class="hidden md:block h-[1px] w-24 bg-[#1a1a1a]/10"></div>
     </nav>
@@ -112,9 +112,9 @@ const project = entry.data;
               {project.gallery && project.gallery.length > 0 && (
                 <div class="space-y-10">
                   <h3 class="text-xl italic font-black uppercase tracking-[0.5em] text-[#1a1a1a]/20">Visual_Archive</h3>
-                  <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                  <div class="grid grid-cols-1 gap-10">
                     {project.gallery.map((img: string) => (
-                      <div class="p-2">
+                      <div class="border border-[#1a1a1a]/10 bg-white p-3 md:p-4">
                         <img 
                           src={img} 
                           class="w-full h-auto block" 

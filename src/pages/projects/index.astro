@@ -1,0 +1,73 @@
+---
+import { getCollection } from 'astro:content';
+import MainLayout from '../../layouts/MainLayout.astro';
+
+const projects = (await getCollection('projects')).sort(
+  (a, b) => parseInt(b.data.year) - parseInt(a.data.year)
+);
+---
+
+<MainLayout title="Proyek | Portofolio">
+  <main class="min-h-screen bg-[#111] text-white">
+    <nav class="max-w-7xl mx-auto px-6 pt-10 md:pt-12">
+      <a
+        href="/"
+        class="group inline-flex items-center gap-3 text-white/70 font-black italic uppercase text-[11px] tracking-[0.3em] transition-colors hover:text-[#b03333]"
+      >
+        <span class="text-xl transition-transform duration-300 group-hover:-translate-x-2">«</span>
+        BACK_TO_PORTFOLIO
+      </a>
+    </nav>
+
+    <section class="max-w-7xl mx-auto px-6 py-16 md:py-24">
+      <header class="mb-16">
+        <p class="mb-4 font-mono text-[10px] uppercase tracking-[0.4em] text-[#b03333]">
+          Complete Archive
+        </p>
+        <h1 class="text-5xl md:text-8xl font-black italic uppercase leading-none">
+          <span class="border-l-8 border-[#b03333] pl-5 md:pl-7">Semua Proyek</span>
+        </h1>
+        <p class="mt-8 max-w-2xl font-mono text-xs uppercase leading-relaxed tracking-widest text-white/40">
+          {projects.length} project entries loaded
+        </p>
+      </header>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+        {projects.map((project) => {
+          const slug = project.id.replace(/\.[^/.]+$/, '');
+
+          return (
+            <a
+              href={`/projects/${slug}`}
+              class="project-item group block transition-all duration-500 hover:-translate-y-3"
+            >
+              <div class="relative aspect-square bg-[#222] border-4 border-[#333] overflow-hidden transition-all duration-500 group-hover:border-[#b03333]">
+                <img
+                  src={project.data.previewImage}
+                  alt={project.data.title}
+                  class="w-full h-full object-cover grayscale transition-all duration-700 group-hover:grayscale-0 group-hover:scale-105"
+                />
+                <div class="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-black/90 via-black/30 to-transparent p-6 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-500">
+                  <span class="mb-2 font-mono text-[10px] uppercase tracking-[0.3em] text-[#b03333]">
+                    {project.data.category} // {project.data.year}
+                  </span>
+                  <h2 class="text-2xl font-black italic uppercase leading-none">
+                    {project.data.title}
+                  </h2>
+                </div>
+              </div>
+              <div class="mt-4 flex justify-between items-center px-2">
+                <span class="font-mono text-[10px] uppercase tracking-widest text-white/20">
+                  ID: {slug.slice(0, 8)}...
+                </span>
+                <span class="text-xs font-black italic uppercase text-[#b03333] transition-all group-hover:tracking-widest">
+                  View_Project_Manual >>
+                </span>
+              </div>
+            </a>
+          );
+        })}
+      </div>
+    </section>
+  </main>
+</MainLayout>

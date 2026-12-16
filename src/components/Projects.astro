@@ -3,9 +3,9 @@ import { getCollection } from 'astro:content';
 
 const allProjects = await getCollection('projects');
 
-const recentProjects = allProjects.sort((a, b) => 
-  parseInt(b.data.year) - parseInt(a.data.year)
-);
+const recentProjects = allProjects
+  .sort((a, b) => parseInt(b.data.year) - parseInt(a.data.year))
+  .slice(0, 4);
 ---
 
 <section id="recent-projects" class="py-24 bg-[#111] text-white overflow-hidden">
@@ -21,7 +21,7 @@ const recentProjects = allProjects.sort((a, b) =>
       </div>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 perspective-1000">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-10 perspective-1000">
       {recentProjects.map((project) => (
         <a 
           href={`/projects/${project.id.replace(/\.[^/.]+$/, "")}`} 
@@ -52,6 +52,16 @@ const recentProjects = allProjects.sort((a, b) =>
           </div>
         </a>
       ))}
+    </div>
+
+    <div class="mt-16 flex justify-center">
+      <a
+        href="/projects"
+        class="group inline-flex items-center gap-4 border-2 border-white/20 bg-transparent px-8 py-4 font-black italic uppercase tracking-[0.2em] text-sm transition-all duration-300 hover:border-[#b03333] hover:bg-[#b03333] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#b03333]"
+      >
+        Lihat Semua Proyek
+        <span aria-hidden="true" class="transition-transform duration-300 group-hover:translate-x-2">>></span>
+      </a>
     </div>
   </div>
 </section>
