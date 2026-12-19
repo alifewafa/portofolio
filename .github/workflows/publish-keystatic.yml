@@ -31,8 +31,30 @@ jobs:
 
           if git merge-base --is-ancestor origin/update-project main; then
             echo "::notice::The Keystatic branch is already included in main."
+          else
+            git merge --no-ff --no-edit origin/update-project
+            git push origin main
+          fi
+
+      - name: Back up media to Google Drive
+        env:
+          GDRIVE_CLIENT_ID: ${{ secrets.GDRIVE_CLIENT_ID }}
+          GDRIVE_CLIENT_SECRET: ${{ secrets.GDRIVE_CLIENT_SECRET }}
+          GDRIVE_TOKEN: ${{ secrets.GDRIVE_TOKEN }}
+        run: |
+          if [ -z "$GDRIVE_CLIENT_ID" ] || [ -z "$GDRIVE_CLIENT_SECRET" ] || [ -z "$GDRIVE_TOKEN" ]; then
+            echo "::warning::Google Drive backup skipped. Configure GDRIVE_CLIENT_ID, GDRIVE_CLIENT_SECRET, and GDRIVE_TOKEN repository secrets."
             exit 0
           fi
 
-          git merge --no-ff --no-edit origin/update-project
-          git push origin main
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends -y rclone
+
+          export RCLONE_CONFIG_GDRIVE_TYPE=drive
+          export RCLONE_CONFIG_GDRIVE_SCOPE=drive.file
+          export RCLONE_CONFIG_GDRIVE_CLIENT_ID="$GDRIVE_CLIENT_ID"
+          export RCLONE_CONFIG_GDRIVE_CLIENT_SECRET="$GDRIVE_CLIENT_SECRET"
+          export RCLONE_CONFIG_GDRIVE_TOKEN="$GDRIVE_TOKEN"
+
+          rclone mkdir gdrive:Portfolio-Media-Backup
+          rclone copy public/assets gdrive:Portfolio-Media-Backup --create-empty-src-dirs

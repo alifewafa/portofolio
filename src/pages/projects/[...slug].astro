@@ -18,6 +18,37 @@ if (!entry) return Astro.redirect('/404');
 
 const { Content } = await entry.render(); 
 const project = entry.data;
+
+function getVideoEmbedUrl(value: string) {
+  const url = new URL(value);
+  const host = url.hostname.toLowerCase().replace(/^www\./, '');
+
+  if (host === 'youtu.be') {
+    const id = url.pathname.split('/').filter(Boolean)[0];
+    return id ? `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}` : null;
+  }
+
+  if (['youtube.com', 'm.youtube.com', 'youtube-nocookie.com'].includes(host)) {
+    const id = url.searchParams.get('v') ?? url.pathname.match(/^\/(?:embed|shorts)\/([^/]+)/)?.[1];
+    return id ? `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}` : null;
+  }
+
+  if (host === 'vimeo.com' || host === 'player.vimeo.com') {
+    const id = url.pathname.match(/\/(?:video\/)?(\d+)/)?.[1];
+    return id ? `https://player.vimeo.com/video/${id}` : null;
+  }
+
+  if (host === 'drive.google.com') {
+    const id = url.pathname.match(/\/file\/d\/([^/]+)/)?.[1] ?? url.searchParams.get('id');
+    return id ? `https://drive.google.com/file/d/${encodeURIComponent(id)}/preview` : null;
+  }
+
+  return null;
+}
+
+const videoEmbedUrl = project.videoUrl ? getVideoEmbedUrl(project.videoUrl) : null;
+const isDirectVideo = project.videoUrl && /\.(mp4|webm|ogg)(?:$|[?#])/i.test(project.videoUrl);
+const projectVideo = project.videoFile ?? project.videoUrl;
 ---
 
 <MainLayout title={project.title}>
@@ -108,6 +139,41 @@ const project = entry.data;
               <div class="mb-16">
                 <Content />
               </div>
+
+              {projectVideo && (
+                <section class="mb-16 space-y-6">
+                  <h3 class="text-xl italic font-black uppercase tracking-[0.5em] text-[#1a1a1a]/20">Project_Video</h3>
+                  {project.videoFile || isDirectVideo ? (
+                    <video
+                      src={projectVideo}
+                      controls
+                      preload="metadata"
+                      class="w-full aspect-video bg-black"
+                    >
+                      Browser kamu tidak mendukung pemutaran video.
+                    </video>
+                  ) : videoEmbedUrl ? (
+                    <iframe
+                      src={videoEmbedUrl}
+                      title={`${project.title} video`}
+                      class="w-full aspect-video border-0 bg-black"
+                      loading="lazy"
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                      referrerpolicy="strict-origin-when-cross-origin"
+                      allowfullscreen
+                    />
+                  ) : (
+                    <a
+                      href={projectVideo}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="inline-flex items-center gap-3 bg-[#b03333] px-5 py-4 font-black italic uppercase tracking-widest text-white transition-colors hover:bg-[#1a1a1a]"
+                    >
+                      Open_Project_Video <span aria-hidden="true">↗</span>
+                    </a>
+                  )}
+                </section>
+              )}
               
               {project.gallery && project.gallery.length > 0 && (
                 <div class="space-y-10">

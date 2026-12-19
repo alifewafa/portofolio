@@ -12,6 +12,11 @@ const projects = defineCollection({
       .refine(value => ['http:', 'https:'].includes(new URL(value).protocol))
       .nullable()
       .optional(),
+    videoUrl: z.string().url()
+      .refine(value => ['http:', 'https:'].includes(new URL(value).protocol))
+      .nullable()
+      .optional(),
+    videoFile: z.string().nullable().optional(),
     previewImage: z.string(),
     gallery: z.array(z.string()).optional(),
   }),
