@@ -48,7 +48,6 @@ function getVideoEmbedUrl(value: string) {
 
 const videoEmbedUrl = project.videoUrl ? getVideoEmbedUrl(project.videoUrl) : null;
 const isDirectVideo = project.videoUrl && /\.(mp4|webm|ogg)(?:$|[?#])/i.test(project.videoUrl);
-const projectVideo = project.videoFile ?? project.videoUrl;
 ---
 
 <MainLayout title={project.title}>
@@ -137,12 +136,12 @@ const projectVideo = project.videoFile ?? project.videoUrl;
                 <Content />
               </div>
 
-              {projectVideo && (
+              {project.videoUrl && (
                 <section class="mb-16 space-y-6">
                   <h3 class="text-xl italic font-black uppercase tracking-[0.5em] text-[#1a1a1a]/20">Project_Video</h3>
-                  {project.videoFile || isDirectVideo ? (
+                  {isDirectVideo ? (
                     <video
-                      src={projectVideo}
+                      src={project.videoUrl}
                       controls
                       preload="metadata"
                       class="w-full aspect-video bg-black"
@@ -161,7 +160,7 @@ const projectVideo = project.videoFile ?? project.videoUrl;
                     />
                   ) : (
                     <a
-                      href={projectVideo}
+                      href={project.videoUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                       class="inline-flex items-center gap-3 bg-[#b03333] px-5 py-4 font-black italic uppercase tracking-widest text-white transition-colors hover:bg-[#1a1a1a]"

@@ -33,9 +33,10 @@ are applied when the site is rebuilt and deployed.
 
 ## Project videos and media storage
 
-Projects can include a video URL or upload an MP4, WebM, or OGG file in
-Keystatic. The project gallery supports image uploads and separate video
-uploads. URL embeds support YouTube, Vimeo, and Google Drive preview links.
+Projects can include a video URL or upload an MP4, WebM, or OGG file through
+the **Project Gallery Videos** field in Keystatic. The project gallery supports
+image uploads and separate video uploads. URL embeds support YouTube, Vimeo,
+and Google Drive preview links.
 Uploaded files are stored in `public/assets` and served by the site.
 
 The **Publish Keystatic content** workflow copies files in `public/assets` to a

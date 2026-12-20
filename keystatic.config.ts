@@ -32,12 +32,6 @@ export default config({
           label: 'Video URL (Optional)',
           description: 'YouTube, Vimeo, Google Drive preview, or direct video URL.',
         }),
-        videoFile: fields.file({
-          label: 'Upload Video (Optional)',
-          description: 'Upload an MP4, WebM, or OGG video file. It will be backed up to Google Drive by GitHub Actions.',
-          directory: 'public/assets/projects/videos',
-          publicPath: '/assets/projects/videos/',
-        }),
         previewImage: fields.image({
           label: 'Preview Image',
           directory: 'public/assets/projects',
