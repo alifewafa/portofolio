@@ -19,6 +19,7 @@ const projects = defineCollection({
     videoFile: z.string().nullable().optional(),
     previewImage: z.string(),
     gallery: z.array(z.string()).optional(),
+    galleryVideos: z.array(z.string()).optional(),
   }),
 });
 

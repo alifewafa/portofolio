@@ -172,17 +172,29 @@ const projectVideo = project.videoFile ?? project.videoUrl;
                 </section>
               )}
               
-              {project.gallery && project.gallery.length > 0 && (
+              {((project.gallery && project.gallery.length > 0) || (project.galleryVideos && project.galleryVideos.length > 0)) && (
                 <div class="space-y-10">
                   <h3 class="text-xl italic font-black uppercase tracking-[0.5em] text-[#1a1a1a]/20">Visual_Archive</h3>
                   <div class="grid grid-cols-1 gap-10">
-                    {project.gallery.map((img: string) => (
+                    {project.gallery?.map((img: string) => (
                       <div class="border border-[#1a1a1a]/10 bg-white p-3 md:p-4">
                         <img 
                           src={img} 
                           class="w-full h-auto block" 
                           alt="Archive detail" 
                         />
+                      </div>
+                    ))}
+                    {project.galleryVideos?.map((video: string) => (
+                      <div class="border border-[#1a1a1a]/10 bg-black p-3 md:p-4">
+                        <video
+                          src={video}
+                          controls
+                          preload="metadata"
+                          class="w-full aspect-video bg-black"
+                        >
+                          Browser kamu tidak mendukung pemutaran video.
+                        </video>
                       </div>
                     ))}
                   </div>

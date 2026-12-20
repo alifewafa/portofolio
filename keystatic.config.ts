@@ -51,6 +51,15 @@ export default config({
           }),
           { label: 'Project Gallery' }
         ),
+        galleryVideos: fields.array(
+          fields.file({
+            label: 'Gallery Video',
+            description: 'Upload an MP4, WebM, or OGG video to the project gallery.',
+            directory: 'public/assets/projects/videos/gallery',
+            publicPath: '/assets/projects/videos/gallery/',
+          }),
+          { label: 'Project Gallery Videos' }
+        ),
         // Gunakan fields.document tapi pastikan format outputnya markdown
         content: fields.document({ 
           label: 'Detailed Description',
