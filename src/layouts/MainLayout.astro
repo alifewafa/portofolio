@@ -1,6 +1,12 @@
 ---
 // src/layouts/MainLayout.astro
-const { title } = Astro.props;
+const {
+  title,
+  description = 'Portofolio Allif Itmamul Wafa — Graphic Designer & Web Developer dari Sleman, Yogyakarta.',
+  image = '/og-cover.jpg',
+} = Astro.props;
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site).toString();
+const openGraphImage = new URL(image, Astro.site).toString();
 import '../styles/global.css';
 ---
 
@@ -11,6 +17,19 @@ import '../styles/global.css';
         <link rel="icon" type="image/x-icon" href="/favicon.ico" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <title>{title}</title>
+        <meta name="description" content={description} />
+        <link rel="canonical" href={canonicalUrl} />
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="Allif Itmamul Wafa" />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:url" content={canonicalUrl} />
+        <meta property="og:image" content={openGraphImage} />
+        <meta property="og:image:alt" content="Portofolio Allif Itmamul Wafa" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={title} />
+        <meta name="twitter:description" content={description} />
+        <meta name="twitter:image" content={openGraphImage} />
         <script is:inline>
             function loadMetricoolScript(callback) {
                 const script = document.createElement('script');

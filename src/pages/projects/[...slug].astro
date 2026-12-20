@@ -50,7 +50,7 @@ const videoEmbedUrl = project.videoUrl ? getVideoEmbedUrl(project.videoUrl) : nu
 const isDirectVideo = project.videoUrl && /\.(mp4|webm|ogg)(?:$|[?#])/i.test(project.videoUrl);
 ---
 
-<MainLayout title={project.title}>
+<MainLayout title={project.title} description={project.concept} image={project.previewImage}>
   <div class="bg-[#f2f0e9] text-[#1a1a1a] min-h-screen font-sans selection:bg-[#b03333] selection:text-white">
 
     <nav class="max-w-7xl mx-auto px-6 pt-12 flex justify-between items-center relative z-20">

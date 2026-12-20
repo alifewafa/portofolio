@@ -28,6 +28,7 @@ const redirects = navigation.redirects.reduce((routes, { from, to }) => {
 }, {});
 
 export default defineConfig({
+  site: 'https://ailifewafa.my.id',
   output: 'static',
   redirects,
 
